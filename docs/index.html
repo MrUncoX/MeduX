@@ -3,49 +3,219 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MeduX؛ افزونه کمکی رایگان و مستقل برای ساده‌تر کردن کارهای روزمره در سامانه سیدا.">
-  <meta name="theme-color" content="#101827">
-  <title>MeduX | ابزارهای کمکی سامانه سیدا</title>
+  <meta name="description" content="MeduX؛ ابزارهای کمکی رایگان برای ساده‌تر کردن کارهای روزمره مدیران و معاونین مدارس در سامانه سیدا.">
+  <meta name="theme-color" content="#080d18">
+  <title>MeduX | کارهای روزمره سیدا، ساده‌تر</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#263750;--text:#edf4ff;--muted:#a9bad0;--blue:#69b8ff;--cyan:#68e0db;--max:1100px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#16385b 0,transparent 35%),radial-gradient(ellipse at 0% 40%,#172b4c 0,transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.9}
-    a{color:inherit}.wrap{width:min(var(--max),calc(100% - 36px));margin:auto}.top{padding:22px 0;border-bottom:1px solid #ffffff12}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:25px;font-weight:900;letter-spacing:.5px}.brand b{color:var(--cyan)}.nav a{color:var(--muted);text-decoration:none;font-size:14px}.hero{padding:90px 0 70px;max-width:820px}.eyebrow{display:inline-block;padding:5px 13px;border:1px solid #4c83b766;border-radius:99px;color:var(--cyan);font-size:13px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.25;margin:18px 0}.hero p{font-size:18px;color:var(--muted);max-width:700px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:11px 22px;border-radius:12px;font-weight:700;border:1px solid var(--line);background:#17263a}.btn.primary{background:linear-gradient(120deg,#2585d5,#1aabb0);border:0;color:white}.note{font-size:13px!important}.section{padding:40px 0}.section h2{font-size:28px;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.item{padding:20px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17263aee,#101a2aee)}.item h3{margin:0 0 7px;font-size:17px}.item p{margin:0;color:var(--muted);font-size:14px}.steps{counter-reset:step;display:grid;gap:12px}.step{counter-increment:step;display:flex;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#111e30}.step:before{content:counter(step);flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#1e4770;color:#bfe4ff;font-weight:800}.step p{margin:0;color:var(--muted)}code{direction:ltr;unicode-bidi:isolate;background:#07101d;padding:3px 8px;border-radius:7px;color:#a8e8ff}.warning{padding:16px;border-right:3px solid #e8b45d;background:#382d1c66;color:#f6dfb9;border-radius:10px;font-size:14px}.english{direction:ltr;text-align:left;border-top:1px solid var(--line);margin-top:45px;padding-top:38px}.english p,.english li{color:var(--muted)}footer{margin-top:60px;padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-    @media(max-width:600px){.hero{padding:58px 0 38px}.nav{align-items:flex-start}.nav a{font-size:12px}.hero p{font-size:16px}}
+    @font-face{font-family:Pelak;src:local("Pelak"),local("Pelak Regular");font-display:swap;font-weight:100 900}
+    @font-face{font-family:Yekan;src:url("../styles/fonts/B-Yekan.ttf") format("truetype");font-display:swap;font-weight:400}
+    :root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#263a56;--text:#f2f7ff;--muted:#a8b8ce;--cyan:#68e4d4;--blue:#72b9ff;--purple:#a995ff;--max:1160px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:Yekan,Tahoma,sans-serif;line-height:1.95;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 82% 8%,#173b5b80,transparent 34%),radial-gradient(ellipse at 8% 42%,#39275b55,transparent 32%),linear-gradient(180deg,#080d18,#0b1423 58%,#080d18)}
+    a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    h1,h2,h3,.brand,.eyebrow,.btn,.nav,.tag,.number,.english h2,.english h3{font-family:Pelak,Yekan,Tahoma,sans-serif}
+    .top{position:sticky;top:0;z-index:20;background:#080d18d9;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{font-size:25px;font-weight:900;letter-spacing:.3px;text-decoration:none;direction:ltr}
+    .brand b{color:var(--cyan)}
+    .nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .25s}.nav-links a:hover{color:var(--cyan)}
+    .nav-cta{padding:8px 16px;border:1px solid #68e4d455;border-radius:10px;color:var(--cyan)!important}
+    .hero{position:relative;min-height:670px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding:74px 0 90px}
+    .hero-copy{position:relative;z-index:2}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border:1px solid #68e4d44d;border-radius:100px;background:#68e4d40c;color:var(--cyan);font-size:12px}
+    .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px #68e4d41c;animation:pulse 2s infinite}
+    h1{font-size:clamp(42px,6.1vw,76px);line-height:1.24;letter-spacing:-1.8px;margin:22px 0 18px;font-weight:900}
+    h1 .gradient{background:linear-gradient(100deg,#76f0d7,#78bfff 55%,#b5a3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-copy>p{max-width:620px;color:var(--muted);font-size:17px;margin:0}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:800;border:1px solid var(--line);background:#142238;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .btn:hover{transform:translateY(-3px);border-color:#68e4d488;box-shadow:0 12px 35px #0005}
+    .btn.primary{border:0;color:#06131b;background:linear-gradient(110deg,#72eed4,#7abfff);box-shadow:0 9px 30px #4bdac52b}
+    .note{font-size:12px!important;color:#8296b1!important;margin-top:17px!important}
+    .hero-art{position:relative;min-height:440px;display:grid;place-items:center;perspective:1000px}
+    .orb{position:absolute;width:340px;height:340px;border-radius:50%;background:linear-gradient(140deg,#62e5d433,#8a78ff22);filter:blur(2px);animation:float 7s ease-in-out infinite}
+    .orb:before,.orb:after{content:"";position:absolute;inset:-28px;border:1px solid #6be6d42b;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg)}
+    .orb:after{inset:-65px;transform:rotateX(68deg) rotateZ(35deg);border-color:#8c8aff25}
+    .mock{position:relative;width:min(100%,440px);padding:17px;border:1px solid #8cb8e344;border-radius:23px;background:linear-gradient(145deg,#17263beF,#0d1728f5);box-shadow:0 35px 100px #0008,0 0 55px #4adac51a;transform:rotateY(-9deg) rotateX(4deg);animation:mockFloat 6s ease-in-out infinite}
+    .mock-top{display:flex;justify-content:space-between;align-items:center;padding:1px 3px 15px;border-bottom:1px solid #ffffff14}
+    .mock-brand{font-family:Pelak,sans-serif;font-weight:900;direction:ltr;font-size:14px}.mock-brand span{color:var(--cyan)}
+    .mock-dots{display:flex;gap:5px}.mock-dots i{width:6px;height:6px;background:#63748c;border-radius:50%}
+    .mock-title{font-family:Pelak,sans-serif;font-size:14px;margin:16px 0 4px}.mock-sub{font-size:10px;color:var(--muted)}
+    .mock-filters{display:flex;gap:7px;margin:17px 0}.mock-filters span{padding:5px 9px;border-radius:7px;background:#1a2c43;color:#9eb4cd;font-size:9px}.mock-filters span:first-child{color:var(--cyan);border:1px solid #68e4d44d}
+    .mock-table{border:1px solid #ffffff12;border-radius:12px;overflow:hidden}.mock-row{display:grid;grid-template-columns:1.4fr .7fr .7fr .6fr;gap:7px;padding:10px 11px;border-bottom:1px solid #ffffff0d;font-size:9px;color:#b9c9dc}.mock-row:last-child{border:0}.mock-row.head{background:#1b2b42;color:#78dccc;font-family:Pelak,sans-serif}
+    .mock-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.mock-chip{font-size:9px;padding:6px 10px;border-radius:8px;background:#68e4d41a;color:var(--cyan)}.mock-count{font-size:9px;color:#8398b3}
+    .float-card{position:absolute;z-index:3;padding:11px 15px;border:1px solid #6fe8d44d;border-radius:13px;background:#102238ed;box-shadow:0 15px 40px #0006;backdrop-filter:blur(12px);font-size:11px;animation:float 5s ease-in-out infinite}
+    .float-card strong{display:block;color:var(--cyan);font-family:Pelak,sans-serif;font-size:13px}.float-one{top:48px;right:-5px}.float-two{bottom:42px;left:-12px;animation-delay:-2.2s}
+    .scroll-hint{position:absolute;bottom:25px;right:50%;transform:translateX(50%);font-size:10px;color:#70849e;display:flex;align-items:center;gap:9px}.scroll-hint i{display:block;width:18px;height:28px;border:1px solid #6c849e;border-radius:12px;position:relative}.scroll-hint i:after{content:"";position:absolute;width:3px;height:6px;border-radius:4px;background:var(--cyan);top:5px;left:6px;animation:scrollDot 1.5s infinite}
+    .section{padding:88px 0;position:relative}.section-head{max-width:680px;margin-bottom:32px}.kicker{color:var(--cyan);font-family:Pelak,sans-serif;font-size:12px;letter-spacing:.5px}.section h2{font-size:clamp(28px,4vw,42px);line-height:1.4;margin:8px 0 10px}.section-head p{margin:0;color:var(--muted);font-size:15px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature{position:relative;overflow:hidden;min-height:205px;padding:23px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14243a,#0e1929);transition:transform .35s,border-color .35s,background .35s}
+    .feature:before{content:"";position:absolute;width:150px;height:150px;left:-75px;bottom:-90px;border-radius:50%;background:#68e4d4;filter:blur(70px);opacity:0;transition:opacity .4s}
+    .feature:hover{transform:translateY(-7px);border-color:#68e4d477;background:linear-gradient(145deg,#192e47,#101d30)}.feature:hover:before{opacity:.18}
+    .feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#68e4d416;color:var(--cyan);font-size:19px;margin-bottom:16px}
+    .feature h3{font-size:16px;margin:0 0 7px}.feature p{font-size:13px;color:var(--muted);margin:0}
+    .workflow{display:grid;grid-template-columns:.8fr 1.2fr;gap:38px;align-items:center;padding:35px;border:1px solid #6c9cc344;border-radius:24px;background:linear-gradient(130deg,#14263d,#0e1929)}
+    .workflow-copy h3{font-size:25px;margin:8px 0 12px}.workflow-copy p{color:var(--muted);font-size:14px;margin:0 0 20px}
+    .filter-demo{border:1px solid #ffffff1b;border-radius:16px;background:#0a1422;padding:17px}
+    .filter-demo-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.filter-demo-head strong{font-family:Pelak,sans-serif;font-size:13px}.filter-demo-head span{font-size:10px;color:var(--cyan)}
+    .filter-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.filter-pills span{font-size:10px;padding:6px 10px;border-radius:8px;background:#192a40;color:#aabbd0}.filter-pills .selected{background:#68e4d41a;color:var(--cyan);border:1px solid #68e4d455}
+    .student-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.student{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:9px;background:#142238;font-size:10px;color:#c5d3e4}.student small{color:#7d94b0}
+    .tip{margin-top:13px;padding:11px 13px;border-right:2px solid var(--cyan);background:#68e4d40c;color:#b9d8d8;border-radius:8px;font-size:11px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}.step{counter-increment:step;padding:22px;border:1px solid var(--line);border-radius:16px;background:#111e30}
+    .step:before{content:"0" counter(step);display:block;color:var(--cyan);font-family:Pelak,sans-serif;font-size:22px;margin-bottom:10px}.step h3{font-size:15px;margin:0 0 6px}.step p{font-size:12px;color:var(--muted);margin:0}
+    .privacy{display:flex;align-items:flex-start;gap:15px;padding:19px 21px;border:1px solid #d6a85b40;background:#d6a85b0b;border-radius:14px;color:#e8d8b8;font-size:12px}.privacy b{color:#f4d18c;white-space:nowrap}
+    .contact{position:relative;overflow:hidden;padding:44px;border:1px solid #68e4d44d;border-radius:25px;background:radial-gradient(ellipse at 10% 100%,#6b6bd522,transparent 45%),linear-gradient(120deg,#132a40,#101a2c)}
+    .contact:after{content:"";position:absolute;width:260px;height:260px;left:-100px;top:-150px;border-radius:50%;border:1px solid #68e4d422;box-shadow:0 0 0 25px #68e4d408,0 0 0 55px #68e4d405}
+    .contact h2{font-size:clamp(26px,4vw,38px);margin:8px 0}.contact p{max-width:700px;color:var(--muted);font-size:14px;margin:0}
+    .contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.contact-link{display:flex;align-items:center;gap:10px;min-width:190px;padding:12px 16px;border:1px solid #ffffff20;border-radius:12px;text-decoration:none;background:#ffffff08;transition:transform .25s,border-color .25s}.contact-link:hover{transform:translateY(-4px);border-color:#68e4d4a0}.contact-link .symbol{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#68e4d41a;color:var(--cyan);font-family:Pelak,sans-serif;font-weight:900}.contact-link strong{display:block;font-family:Pelak,sans-serif;font-size:13px}.contact-link small{display:block;color:var(--muted);font-size:10px;direction:ltr}
+    .developer{display:flex;align-items:center;gap:16px;margin-top:27px;padding-top:22px;border-top:1px solid #ffffff17}.avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#68e4d4,#7b9dff);color:#07131d;font-family:Pelak,sans-serif;font-size:20px;font-weight:900}.developer strong{display:block;font-family:Pelak,sans-serif;font-size:15px}.developer small{color:var(--muted);font-size:11px}
+    .english{direction:ltr;text-align:left;border-top:1px solid var(--line);margin-top:70px;padding-top:45px}.english p,.english li{color:var(--muted);font-size:13px}.english h2{font-size:30px}.english h3{font-size:16px}
+    footer{margin-top:80px;padding:25px 0;border-top:1px solid #ffffff16;color:#8092aa;font-size:11px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-links{display:flex;gap:17px}.footer-links a{text-decoration:none}
+    .reveal{opacity:0;transform:translateY(25px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}.delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}
+    .progress{position:fixed;top:0;right:0;height:2px;width:0;z-index:40;background:linear-gradient(90deg,var(--cyan),var(--blue))}
+    @keyframes pulse{50%{box-shadow:0 0 0 9px #68e4d400}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@keyframes mockFloat{0%,100%{transform:rotateY(-9deg) rotateX(4deg) translateY(0)}50%{transform:rotateY(-6deg) rotateX(2deg) translateY(-10px)}}@keyframes scrollDot{0%{opacity:0;transform:translateY(0)}50%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:15px;padding-top:65px}.hero-copy{max-width:760px}.hero-art{min-height:390px}.feature-grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:1fr}.workflow-copy{max-width:650px}}
+    @media(max-width:620px){.wrap{width:min(var(--max),calc(100% - 28px))}.nav{height:65px}.nav-links{gap:12px}.nav-links a{font-size:10px}.nav-links a:nth-child(2){display:none}.brand{font-size:22px}.nav-cta{padding:6px 10px}.hero{padding:54px 0 65px;min-height:0}h1{font-size:43px}.hero-copy>p{font-size:14px}.hero-art{min-height:330px}.orb{width:240px;height:240px}.mock{padding:12px;border-radius:17px}.float-one{right:0;top:15px}.float-two{left:0;bottom:12px}.section{padding:62px 0}.section h2{font-size:29px}.feature-grid{grid-template-columns:1fr}.feature{min-height:0}.workflow{padding:19px;gap:22px}.student-list{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.privacy{display:block}.privacy b{display:block;margin-bottom:5px}.contact{padding:25px 20px}.contact-link{flex:1;min-width:145px}.english h2{font-size:25px}.scroll-hint{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
-  <header class="top"><div class="wrap nav"><div class="brand">Medu<b>X</b></div><nav><a href="#features">امکانات</a>　<a href="#install">راهنمای نصب</a>　<a href="#english">English</a></nav></div></header>
-  <main class="wrap">
+  <div class="progress" id="progress"></div>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="MeduX">Medu<b>X</b></a>
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="#features">امکانات</a><a href="#cards">صدور کارت</a><a href="#install">راهنمای نصب</a><a href="#contact" class="nav-cta">ارتباط با ما</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="home">
     <section class="hero">
-      <span class="eyebrow">افزونه رایگان مرورگر Chrome · نسخه 0.2.1</span>
-      <h1>کارهای تکراری سیدا،<br>ساده‌تر با <span style="color:var(--cyan)">MeduX</span></h1>
-      <p>مجموعه‌ای از ابزارهای کمکی برای استخراج اطلاعات دانش‌آموزان، ساخت فایل Excel و CSV و آماده‌سازی کارت‌ها و فهرست‌های قابل چاپ در صفحه‌های پشتیبانی‌شده سامانه سیدا.</p>
-      <div class="actions"><a class="btn primary" href="https://github.com/MrUncoX/MeduX/releases/latest/download/MeduX-v0.2.1.zip">دانلود افزونه (ZIP)</a><a class="btn" href="https://github.com/MrUncoX/MeduX">مشاهده سورس در GitHub</a></div>
-      <p class="note">نصب از طریق Developer mode مرورگر Chrome انجام می‌شود؛ رایگان و بدون نیاز به ثبت‌نام جداگانه.</p>
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><i class="pulse"></i> افزونه رایگان Chrome · نسخه 0.2.1</span>
+        <h1>کارهای تکراری سیدا،<br><span class="gradient">ساده‌تر با MeduX</span></h1>
+        <p>ابزارهای کاربردی برای مدیران و معاونین مدارس؛ از استخراج اطلاعات دانش‌آموزان و ساخت فایل Excel تا صدور کارت شناسایی و آماده‌سازی فهرست‌های قابل چاپ.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/MrUncoX/MeduX/releases/latest/download/MeduX-v0.2.1.zip">↓ دانلود رایگان افزونه</a>
+          <a class="btn" href="https://github.com/MrUncoX/MeduX">مشاهده سورس در GitHub ↗</a>
+        </div>
+        <p class="note">نصب ساده از طریق Developer mode مرورگر Chrome · بدون نیاز به ثبت‌نام جداگانه</p>
+      </div>
+      <div class="hero-art reveal delay-2" aria-label="نمای گرافیکی محیط ابزار MeduX">
+        <div class="orb"></div>
+        <div class="mock">
+          <div class="mock-top"><div class="mock-brand">Medu<span>X</span></div><div class="mock-dots"><i></i><i></i><i></i></div></div>
+          <div class="mock-title">مشخصات کلی دانش‌آموزان</div><div class="mock-sub">مدیریت سریع‌تر اطلاعات و عملیات مدرسه</div>
+          <div class="mock-filters"><span>پایه: هفتم⌄</span><span>کلاس: ۷۰۱⌄</span><span>وضعیت: فعال⌄</span></div>
+          <div class="mock-table">
+            <div class="mock-row head"><span>نام دانش‌آموز</span><span>پایه</span><span>کلاس</span><span>وضعیت</span></div>
+            <div class="mock-row"><span>آرمان محمدی</span><span>هفتم</span><span>۷۰۱</span><span>فعال</span></div>
+            <div class="mock-row"><span>پارسا احمدی</span><span>هفتم</span><span>۷۰۱</span><span>فعال</span></div>
+            <div class="mock-row"><span>امیر رضایی</span><span>هفتم</span><span>۷۰۱</span><span>فعال</span></div>
+            <div class="mock-row"><span>کیان حسینی</span><span>هفتم</span><span>۷۰۱</span><span>فعال</span></div>
+          </div>
+          <div class="mock-bottom"><span class="mock-chip">کارت شناسایی · استخراج Excel</span><span class="mock-count">۴ دانش‌آموز</span></div>
+        </div>
+        <div class="float-card float-one"><strong>فیلتر هوشمند</strong>انتخاب گروه دلخواه دانش‌آموزان</div>
+        <div class="float-card float-two"><strong>چاپ سریع کارت</strong>آماده‌سازی و ذخیره PDF</div>
+      </div>
+      <div class="scroll-hint">برای آشنایی بیشتر اسکرول کنید <i></i></div>
     </section>
 
-    <section class="section" id="features"><h2>امکانات MeduX</h2><div class="grid">
-      <article class="item"><h3>استخراج اطلاعات دانش‌آموزان</h3><p>خواندن اطلاعات رکوردهای در دسترس در جدول جست‌وجوی دانش‌آموزان.</p></article>
-      <article class="item"><h3>خروجی CSV و Excel</h3><p>دریافت فایل جدولی با انتخاب ستون‌ها و فیلدهای موردنیاز.</p></article>
-      <article class="item"><h3>انتخاب تعداد ردیف‌ها</h3><p>افزودن گزینه‌های ۵۰۰ و ۱۰۰۰ به کنترل تعداد ردیف‌های جدول؛ تعداد نهایی به پاسخ سامانه بستگی دارد.</p></article>
-      <article class="item"><h3>کارت شناسایی دانش‌آموز</h3><p>آماده‌سازی کارت‌های دانش‌آموزان موجود در جدول برای چاپ یا ذخیره PDF.</p></article>
-      <article class="item"><h3>لیست هفتگی کلاس</h3><p>ساخت جدول هفتگی کلاس با روزهای هفته و چهار نوبت برای هر روز.</p></article>
-      <article class="item"><h3>لیست ماهانه کلاس</h3><p>ساخت جدول چهار هفته‌ای برای ثبت و پیگیری اطلاعات دانش‌آموزان.</p></article>
-    </div></section>
+    <section class="section" id="features">
+      <div class="section-head reveal"><span class="kicker">امکانات افزونه</span><h2>ابزارهای کوچک، صرفه‌جویی در زمان</h2><p>MeduX چند کار پرتکرار در محیط سیدا را در دسترس‌تر می‌کند تا زمان کمتری صرف کارهای دستی و تکراری شود.</p></div>
+      <div class="feature-grid">
+        <article class="feature reveal"><div class="feature-icon">⇩</div><h3>استخراج اطلاعات دانش‌آموزان</h3><p>دریافت اطلاعات رکوردهای در دسترس جدول و انتخاب فیلدهایی که واقعاً به آن‌ها نیاز دارید.</p></article>
+        <article class="feature reveal delay-1"><div class="feature-icon">▦</div><h3>خروجی Excel و CSV</h3><p>ساخت فایل‌های XLSX و CSV با ستون‌های انتخابی برای استفاده و بررسی آسان‌تر اطلاعات.</p></article>
+        <article class="feature reveal delay-2"><div class="feature-icon">☷</div><h3>نمایش ردیف‌های بیشتر</h3><p>افزودن گزینه‌های ۵۰۰ و ۱۰۰۰ به کنترل تعداد ردیف‌های جدول؛ تعداد نهایی به پاسخ سامانه بستگی دارد.</p></article>
+        <article class="feature reveal"><div class="feature-icon">▣</div><h3>کارت شناسایی دانش‌آموز</h3><p>آماده‌سازی کارت دانش‌آموزان نمایش‌داده‌شده در جدول برای چاپ یا ذخیره به‌صورت PDF.</p></article>
+        <article class="feature reveal delay-1"><div class="feature-icon">▤</div><h3>لیست هفتگی کلاس</h3><p>ساخت جدول هفتگی کلاس با روزهای هفته و چهار نوبت برای ثبت و پیگیری اطلاعات.</p></article>
+        <article class="feature reveal delay-2"><div class="feature-icon">▥</div><h3>لیست ماهانه کلاس</h3><p>آماده‌سازی جدول چهار هفته‌ای کلاس برای ثبت و پیگیری اطلاعات روزانه دانش‌آموزان.</p></article>
+      </div>
+    </section>
 
-    <section class="section" id="install"><h2>راهنمای نصب در چند قدم ساده</h2><div class="steps">
-      <div class="step"><p>روی دکمه <b>دانلود افزونه (ZIP)</b> در بالای همین صفحه بزنید و فایل را دریافت کنید.</p></div>
-      <div class="step"><p>روی فایل دانلودشده راست‌کلیک کنید و گزینه <b>Extract All</b> یا «استخراج همه» را بزنید.</p></div>
-      <div class="step"><p>مرورگر Chrome را باز کنید و در نوار آدرس بنویسید: <code>chrome://extensions</code></p></div>
-      <div class="step"><p>کلید <b>Developer mode</b> را در بالای صفحه روشن کنید.</p></div>
-      <div class="step"><p>روی <b>Load unpacked</b> بزنید و پوشه‌ای را انتخاب کنید که فایل <code>manifest.json</code> مستقیماً داخل آن است.</p></div>
-      <div class="step"><p>به <a href="https://sida.medu.ir/">سامانه سیدا</a> بروید، وارد حساب مجاز خود شوید و صفحه را یک بار Refresh کنید.</p></div>
-    </div><p class="warning">نکته: فایل ZIP را انتخاب نکنید؛ ابتدا آن را از حالت فشرده خارج کنید. سپس پوشه حاوی manifest.json را انتخاب کنید. افزونه فقط روی صفحه‌های پشتیبانی‌شده در دامنه sida.medu.ir فعال می‌شود.</p><p><a href="https://github.com/MrUncoX/MeduX#راهنمای-نصب-ساده-در-chrome">مشاهده راهنمای کامل نصب و رفع اشکال</a></p></section>
+    <section class="section" id="cards">
+      <div class="workflow reveal">
+        <div class="workflow-copy">
+          <span class="kicker">راهنمای صدور کارت</span>
+          <h3>کارت‌ها را فقط برای دانش‌آموزان موردنظر صادر کنید</h3>
+          <p>برای صدور کارت یک کلاس مشخص، لازم نیست کارت همه دانش‌آموزان را آماده کنید. در صفحه «مشخصات کلی دانش‌آموزان» از فیلترهای بالای جدول کمک بگیرید؛ مثلاً پایه هفتم را انتخاب کنید تا فقط همان دانش‌آموزان در جدول نمایش داده شوند.</p>
+          <a class="btn primary" href="https://github.com/MrUncoX/MeduX#روش-استفاده">مشاهده راهنمای کامل در README ↗</a>
+        </div>
+        <div class="filter-demo">
+          <div class="filter-demo-head"><strong>مشخصات کلی دانش‌آموزان</strong><span>فیلتر فعال: پایه هفتم</span></div>
+          <div class="filter-pills"><span class="selected">پایه تحصیلی: هفتم ✓</span><span>کلاس: همه</span><span>وضعیت: فعال</span></div>
+          <div class="student-list">
+            <div class="student"><span>آرمان محمدی</span><small>پایه هفتم</small></div><div class="student"><span>پارسا احمدی</span><small>پایه هفتم</small></div>
+            <div class="student"><span>امیر رضایی</span><small>پایه هفتم</small></div><div class="student"><span>کیان حسینی</span><small>پایه هفتم</small></div>
+          </div>
+          <div class="tip">۱. فیلترهای موردنظر را اعمال کنید　 ۲. روی «کارت شناسایی» بزنید　 ۳. چاپگر یا Save as PDF را انتخاب کنید.</div>
+        </div>
+      </div>
+    </section>
 
-    <section class="section"><h2>امنیت و حریم خصوصی</h2><p style="color:var(--muted)">ابزارهای خروجی، اطلاعات جدول را در مرورگر پردازش می‌کنند و فایل را برای دانلود روی رایانه شما می‌سازند. فایل‌های خروجی ممکن است شامل اطلاعات شخصی دانش‌آموزان باشند؛ آن‌ها را فقط در چارچوب مجوزهای لازم نگهداری و استفاده کنید و در مخزن عمومی یا فضای اشتراکی قرار ندهید.</p><p class="warning">MeduX یک پروژه مستقل و غیررسمی است و وابستگی یا تأیید رسمی وزارت آموزش‌وپرورش یا سامانه سیدا را ادعا نمی‌کند.</p></section>
+    <section class="section" id="install">
+      <div class="section-head reveal"><span class="kicker">شروع استفاده</span><h2>نصب در چند قدم ساده</h2><p>این نسخه از طریق حالت توسعه‌دهنده Chrome نصب می‌شود. فقط کافی است فایل را دانلود و پوشه افزونه را بارگذاری کنید.</p></div>
+      <div class="steps">
+        <article class="step reveal"><h3>دانلود و استخراج</h3><p>فایل ZIP افزونه را دریافت کنید و با گزینه Extract All از حالت فشرده خارج کنید.</p></article>
+        <article class="step reveal delay-1"><h3>باز کردن صفحه افزونه‌ها</h3><p>در نوار آدرس Chrome عبارت <bdi dir="ltr">chrome://extensions</bdi> را وارد کنید و Developer mode را روشن کنید.</p></article>
+        <article class="step reveal delay-2"><h3>بارگذاری و استفاده</h3><p>Load unpacked را بزنید، پوشه حاوی manifest.json را انتخاب کنید و سپس صفحه سیدا را Refresh کنید.</p></article>
+      </div>
+      <div class="actions reveal"><a class="btn primary" href="https://github.com/MrUncoX/MeduX/releases/latest/download/MeduX-v0.2.1.zip">دانلود MeduX (ZIP)</a><a class="btn" href="https://github.com/MrUncoX/MeduX#راهنمای-نصب-ساده-در-chrome">راهنمای کامل نصب و رفع اشکال</a></div>
+    </section>
 
-    <section class="english" id="english" lang="en"><span class="eyebrow">Free Chrome extension · Version 0.2.1</span><h2>Make everyday SIDA tasks easier with MeduX</h2><p>MeduX is an independent helper extension for selected SIDA portal pages. It provides student data export, CSV/XLSX files, printable student cards, and weekly or monthly class sheets.</p><div class="actions"><a class="btn primary" href="https://github.com/MrUncoX/MeduX/releases/latest/download/MeduX-v0.2.1.zip">Download extension (ZIP)</a><a class="btn" href="https://github.com/MrUncoX/MeduX">Source code on GitHub</a></div><h3>Quick installation</h3><ol><li>Download the ZIP and extract it.</li><li>Open Chrome and visit <code>chrome://extensions</code>.</li><li>Enable <b>Developer mode</b>.</li><li>Click <b>Load unpacked</b> and select the extracted folder containing <code>manifest.json</code>.</li><li>Open SIDA and refresh the page.</li></ol><p>For detailed instructions, see the bilingual <a href="https://github.com/MrUncoX/MeduX#easy-installation-in-chrome">README</a>.</p><p><b>Privacy:</b> Exported files may contain personal student information. Handle them securely and only with proper authorization. MeduX is unofficial and is not endorsed by the Ministry of Education or SIDA.</p></section>
+    <section class="section">
+      <div class="privacy reveal"><b>نکته مهم درباره حریم خصوصی</b><span>فایل‌های خروجی ممکن است شامل اطلاعات هویتی و شخصی دانش‌آموزان باشند. فقط اطلاعات موردنیاز و مجاز را استخراج کنید و فایل‌ها را در محل امن نگهداری کنید. MeduX پروژه‌ای مستقل و غیررسمی است و وابستگی یا تأیید رسمی وزارت آموزش‌وپرورش یا سامانه سیدا را ادعا نمی‌کند.</span></div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact reveal">
+        <span class="kicker">پیشنهادها و پشتیبانی</span>
+        <h2>ایده‌ای دارید؟ با ما در میان بگذارید.</h2>
+        <p>اگر از معاونین یا مدیران مدارس هستید و در استفاده از MeduX با مشکلی روبه‌رو شده‌اید، پیشنهادی برای ساده‌تر شدن فعالیت‌هایتان دارید یا می‌خواهید ابزار دیگری به این بخش اضافه شود، از طریق کانال‌های زیر با ما در تماس باشید.</p>
+        <div class="contact-links">
+          <a class="contact-link" href="https://eitaa.com/pars_pardazan" target="_blank" rel="noopener noreferrer"><span class="symbol">ا</span><span><strong>کانال ایتا</strong><small>eitaa.com/pars_pardazan</small></span></a>
+          <a class="contact-link" href="https://t.me/pars_pardazan" target="_blank" rel="noopener noreferrer"><span class="symbol">ت</span><span><strong>کانال تلگرام</strong><small>t.me/pars_pardazan</small></span></a>
+        </div>
+        <div class="developer"><div class="avatar">م</div><div><strong>میثاق موسویان</strong><small>طراح و توسعه‌دهنده MeduX</small></div></div>
+      </div>
+    </section>
+
+    <section class="english" id="english" lang="en">
+      <span class="kicker">About MeduX</span><h2>Make everyday SIDA tasks easier</h2>
+      <p>MeduX is a free, independent Chrome extension that adds practical tools to selected pages of Iran's SIDA school management portal. Features include student data export, CSV and Excel files, printable student ID cards, and weekly or monthly class lists.</p>
+      <h3>Generate cards for selected students</h3><p>Open the Student Overview page and use the filters above the grid to display only the students you need (for example, Grade 7). Then click Student Card and choose a printer or Save as PDF in the browser's print dialog.</p>
+      <h3>Installation</h3><ol><li>Download and extract the ZIP package.</li><li>Open <bdi dir="ltr">chrome://extensions</bdi> and enable Developer mode.</li><li>Click Load unpacked and select the extracted folder containing manifest.json.</li><li>Open SIDA and refresh the page.</li></ol>
+      <p>Questions or suggestions? Contact us on <a href="https://eitaa.com/pars_pardazan">Eitaa</a> or <a href="https://t.me/pars_pardazan">Telegram</a>.</p>
+      <p><b>Developer:</b> Misagh Mousavian. MeduX is an independent, unofficial project and is not endorsed by the Ministry of Education or SIDA.</p>
+    </section>
   </main>
-  <footer><div class="wrap">طراحی و توسعه: میثاق موسویان · <a href="https://github.com/MrUncoX/MeduX">GitHub</a> · MeduX is an independent, unofficial project.</div></footer>
+  <footer><div class="wrap footer-inner"><span>© MeduX · طراحی و توسعه: میثاق موسویان</span><div class="footer-links"><a href="https://github.com/MrUncoX/MeduX">GitHub</a><a href="https://eitaa.com/pars_pardazan">ایتا</a><a href="https://t.me/pars_pardazan">تلگرام</a><a href="#home">بازگشت به بالا ↑</a></div></div></footer>
+  <script>
+    (() => {
+      const progress = document.getElementById('progress');
+      const updateProgress = () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+        items.forEach(item => observer.observe(item));
+      } else {
+        items.forEach(item => item.classList.add('visible'));
+      }
+    })();
+  </script>
 </body>
 </html>

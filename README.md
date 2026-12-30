@@ -130,9 +130,10 @@ chrome://extensions
 
 ### ساخت کارت دانش‌آموز
 
-۱. در صفحه جست‌وجوی دانش‌آموزان، اطلاعات کلاس یا دانش‌آموزان موردنظر را در جدول نمایش دهید.  
-۲. روی **کارت شناسایی** کلیک کنید.  
-۳. پس از آماده شدن صفحه چاپ، چاپگر یا گزینه **Save as PDF** مرورگر را انتخاب کنید.
+۱. وارد صفحه **مشخصات کلی دانش‌آموزان** شوید و اطلاعات کلاس یا دانش‌آموزان موردنظر را در جدول نمایش دهید.
+۲. اگر می‌خواهید برای تعداد مشخصی از دانش‌آموزان کارت صادر کنید (برای مثال، فقط دانش‌آموزان کلاس هفتم)، از فیلترهای بالای جدول در صفحه **مشخصات کلی دانش‌آموزان** استفاده کنید تا فقط دانش‌آموزان موردنظر نمایش داده شوند.
+۳. روی **کارت شناسایی** کلیک کنید.
+۴. پس از آماده شدن صفحه چاپ، چاپگر یا گزینه **Save as PDF** مرورگر را انتخاب کنید.
 
 ### ساخت لیست هفتگی یا ماهانه
 
@@ -334,9 +335,10 @@ If the installation succeeds, a **MeduX** card will appear on the Extensions pag
 
 ### Generate student cards
 
-1. Open the student search page and display the required students in the grid.
-2. Click **Student Card**.
-3. When the print view opens, select a printer or choose **Save as PDF**.
+1. Open the **Student Overview** page and display the required class or students in the grid.
+2. To issue cards for a specific group (for example, only Grade 7 students), use the filters above the grid on the **Student Overview** page so that only the required students are displayed.
+3. Click **Student Card**.
+4. When the print view opens, select a printer or choose **Save as PDF**.
 
 ### Generate weekly or monthly class lists
 
@@ -403,3 +405,17 @@ Educator and Developer
 Current version: `0.2.1`
 
 License: No open-source license has been declared in this repository. Until a LICENSE file is added, all rights to the code and its components are reserved. Making the repository public does not, by itself, grant permission to copy, modify, or redistribute the project.
+
+## ارتباط با ما
+
+اگر شما از معاونین یا مدیران مدارس هستید و در استفاده از این ابزار با مشکلی روبه‌رو شده‌اید، ایده‌ای برای ساده‌تر شدن فعالیت‌های خود دارید یا مایلید ابزار دیگری به این بخش اضافه شود، لطفاً از طریق کانال‌های ارتباطی زیر با ما در تماس باشید:
+
+- **ایتا:** https://eitaa.com/pars_pardazan
+- **تلگرام:** https://t.me/pars_pardazan
+
+## Contact us
+
+If you are a school vice-principal or principal and have encountered an issue, have an idea to make your work easier, or would like another tool to be added to this section, please contact us through the following channels:
+
+- **Eitaa:** https://eitaa.com/pars_pardazan
+- **Telegram:** https://t.me/pars_pardazan
