@@ -1,7 +1,7 @@
 # MeduX
 
 **افزونه‌ای برای ساده‌تر کردن برخی کارهای روزمره در سامانه سیدا**  
-نسخه: `0.2.1` · مرورگر هدف: Google Chrome · شناسه فنی: Chrome Extension Manifest V3
+نسخه: `0.2.2` · مرورگر هدف: Google Chrome · شناسه فنی: Chrome Extension Manifest V3
 
 **مخزن GitHub:** https://github.com/MrUncoX/MeduX  
 **دانلود آخرین بسته نصب:** https://github.com/MrUncoX/MeduX/releases/latest  
@@ -70,7 +70,7 @@ MeduX مجموعه‌ای از ابزارهای کمکی است که پس از �
 ### مرحله اول: دانلود افزونه
 
 ۱. به [صفحه انتشارهای MeduX](https://github.com/MrUncoX/MeduX/releases/latest) بروید.  
-۲. در بخش **Assets** فایل `MeduX-v0.2.1.zip` را دانلود کنید. این فایل بسته آماده نصب است.  
+۲. در بخش **Assets** فایل `MeduX-v0.2.2.zip` را دانلود کنید. این فایل بسته آماده نصب است.
 ۳. اگر فایل ZIP در بخش Assets نبود، از صفحه [مخزن GitHub](https://github.com/MrUncoX/MeduX) روی دکمه سبز **Code** کلیک کنید و **Download ZIP** را انتخاب کنید.  
 ۴. منتظر بمانید فایل ZIP دانلود شود.
 
@@ -197,7 +197,7 @@ chrome://extensions
 **میثاق موسویان (Misagh Mousavian)**  
 مدرس و توسعه‌دهنده
 
-نسخه فعلی: `0.2.1`
+نسخه فعلی: `0.2.2`
 
 مجوز استفاده و بازنشر: در این مخزن مجوز متن‌باز مشخصی اعلام نشده است. تا زمان افزودن فایل LICENSE، حقوق قانونی کد و اجزای آن محفوظ است؛ عمومی بودن مخزن به‌تنهایی به معنی مجاز بودن کپی، تغییر یا بازنشر نیست.
 
@@ -206,7 +206,7 @@ chrome://extensions
 # MeduX (English)
 
 **A Chrome extension that simplifies selected everyday tasks in the SIDA school management portal.**  
-Version: `0.2.1` · Target browser: Google Chrome · Platform: Chrome Extension Manifest V3
+Version: `0.2.2` · Target browser: Google Chrome · Platform: Chrome Extension Manifest V3
 
 **GitHub repository:** https://github.com/MrUncoX/MeduX  
 **Latest install package:** https://github.com/MrUncoX/MeduX/releases/latest  
@@ -275,7 +275,7 @@ This version is installed through Chrome's Developer mode. You do not need progr
 ### Step 1: Download the extension
 
 1. Open the [MeduX Releases page](https://github.com/MrUncoX/MeduX/releases/latest).
-2. Under **Assets**, download `MeduX-v0.2.1.zip`. This is the ready-to-install package.
+2. Under **Assets**, download `MeduX-v0.2.2.zip`. This is the ready-to-install package.
 3. If the ZIP is not available under Assets yet, open the [GitHub repository](https://github.com/MrUncoX/MeduX), click the green **Code** button, and select **Download ZIP**.
 4. Wait for the ZIP file to finish downloading.
 
@@ -402,7 +402,7 @@ Check whether pop-ups are allowed for the SIDA website in Chrome, then click the
 **Misagh Mousavian**  
 Educator and Developer
 
-Current version: `0.2.1`
+Current version: `0.2.2`
 
 License: No open-source license has been declared in this repository. Until a LICENSE file is added, all rights to the code and its components are reserved. Making the repository public does not, by itself, grant permission to copy, modify, or redistribute the project.
 
