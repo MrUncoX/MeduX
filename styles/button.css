@@ -1,0 +1,19 @@
+#medux-helper-button {
+    margin-right: 10px;
+    padding: 6px 14px;
+
+    background: #1976d2;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+#medux-helper-button:hover {
+    background: #1565c0;
+}

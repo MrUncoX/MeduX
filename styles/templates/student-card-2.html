@@ -1,0 +1,885 @@
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: #e9edf4;
+
+        font-family:
+            "B Titr",
+            "B Nazanin",
+            Tahoma,
+            sans-serif;
+    }
+
+
+    /* =========================
+           CARD
+        ========================= */
+
+    .exam-card {
+
+        position: relative;
+
+        width: 900px;
+        height: 560px;
+
+        overflow: hidden;
+
+        background: #ffffff;
+
+        border-radius: 30px;
+
+        box-shadow:
+            0 25px 60px rgba(18, 38, 70, .20);
+
+        border: 1px solid #dce2eb;
+    }
+
+
+    /* =========================
+           TOP HEADER
+        ========================= */
+
+    .header {
+
+        position: relative;
+
+        height: 145px;
+
+        padding: 25px 45px;
+
+        color: white;
+
+        background:
+            linear-gradient(135deg,
+                #101f49,
+                #203d80);
+
+        overflow: hidden;
+    }
+
+
+    /* دایره‌های تزئینی */
+
+    .header::before {
+
+        content: "";
+
+        position: absolute;
+
+        width: 230px;
+        height: 230px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 255, 255, .04);
+
+        top: -120px;
+        left: 50px;
+    }
+
+
+    .header::after {
+
+        content: "";
+
+        position: absolute;
+
+        width: 170px;
+        height: 170px;
+
+        border-radius: 50%;
+
+        border: 30px solid rgba(255, 193, 7, .08);
+
+        right: -40px;
+        bottom: -90px;
+    }
+
+
+    .header-content {
+
+        position: relative;
+
+        z-index: 2;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+    }
+
+
+    .school {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 18px;
+    }
+
+
+    .school-logo {
+
+        width: 70px;
+        height: 70px;
+
+        border-radius: 18px;
+
+        background: white;
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        color: #203d80;
+
+        font-size: 28px;
+
+        font-weight: bold;
+    }
+
+
+    .school-name {
+
+        font-size: 28px;
+
+        font-weight: 900;
+
+        margin-bottom: 7px;
+    }
+
+
+    .school-subtitle {
+
+        font-size: 15px;
+
+        opacity: .8;
+    }
+
+
+    .exam-title {
+
+        text-align: center;
+
+        padding-left: 30px;
+    }
+
+
+    .exam-title h1 {
+
+        margin: 0;
+
+        font-size: 30px;
+
+        font-weight: 900;
+    }
+
+
+    .exam-title span {
+
+        display: block;
+
+        margin-top: 5px;
+
+        font-size: 14px;
+
+        opacity: .8;
+    }
+
+
+    /* =========================
+           GOLD LINE
+        ========================= */
+
+    .gold-line {
+
+        position: absolute;
+
+        left: 0;
+        right: 0;
+
+        bottom: 0;
+
+        height: 5px;
+
+        background:
+            linear-gradient(90deg,
+                #c99628,
+                #f3cf70,
+                #c99628);
+    }
+
+
+    /* =========================
+           CONTENT
+        ========================= */
+
+    .content {
+
+        height: calc(100% - 145px);
+
+        display: flex;
+
+        position: relative;
+    }
+
+
+    /* =========================
+           PHOTO SECTION
+        ========================= */
+
+    .photo-section {
+
+        width: 260px;
+
+        padding: 30px;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        justify-content: center;
+
+        background:
+            linear-gradient(160deg,
+                #f3f6fb,
+                #e4eaf4);
+
+        position: relative;
+    }
+
+
+    .photo-section::after {
+
+        content: "";
+
+        position: absolute;
+
+        right: -25px;
+        top: 0;
+
+        width: 50px;
+        height: 100%;
+
+        background: #e4eaf4;
+
+        clip-path: polygon(50% 0,
+                100% 0,
+                100% 100%,
+                0 100%);
+    }
+
+
+    .photo-frame {
+
+        width: 155px;
+        height: 190px;
+
+        padding: 7px;
+
+        background: white;
+
+        border-radius: 20px;
+
+        box-shadow:
+            0 10px 25px rgba(20, 40, 80, .15);
+
+        position: relative;
+
+        z-index: 2;
+    }
+
+
+    .photo {
+
+        width: 100%;
+        height: 100%;
+
+        border-radius: 15px;
+
+        background:
+            linear-gradient(135deg,
+                #dfe5ed,
+                #f7f8fa);
+
+        display: flex;
+
+        align-items: center;
+        justify-content: center;
+
+        color: #8792a5;
+
+        font-size: 14px;
+    }
+
+
+    .student-status {
+
+        margin-top: 15px;
+
+        padding: 7px 20px;
+
+        border-radius: 30px;
+
+        background: #203d80;
+
+        color: white;
+
+        font-size: 13px;
+
+        position: relative;
+
+        z-index: 2;
+    }
+
+
+    /* =========================
+           INFORMATION
+        ========================= */
+
+    .information {
+
+        flex: 1;
+
+        padding: 28px 45px 20px 35px;
+    }
+
+
+    .section-title {
+
+        color: #203d80;
+
+        font-size: 17px;
+
+        font-weight: bold;
+
+        margin-bottom: 15px;
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+    }
+
+
+    .section-title::before {
+
+        content: "";
+
+        width: 5px;
+        height: 22px;
+
+        border-radius: 10px;
+
+        background: #c99628;
+    }
+
+
+    /* =========================
+           FIELDS
+        ========================= */
+
+    .fields {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+
+    .field {
+
+        min-height: 58px;
+
+        padding: 8px 18px;
+
+        border-radius: 15px;
+
+        background: #f5f7fa;
+
+        border: 1px solid #e4e8ef;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+    }
+
+
+    .field-label {
+
+        color: #8791a3;
+
+        font-size: 12px;
+
+        margin-bottom: 3px;
+    }
+
+
+    .field-value {
+
+        color: #182b59;
+
+        font-size: 17px;
+
+        font-weight: bold;
+    }
+
+
+    .field.full {
+
+        grid-column: span 2;
+    }
+
+
+    /* =========================
+           BOTTOM AREA
+        ========================= */
+
+    .bottom {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 15px;
+
+        margin-top: 18px;
+    }
+
+
+    .seat {
+
+        flex: 1;
+
+        height: 75px;
+
+        border-radius: 18px;
+
+        background:
+            linear-gradient(135deg,
+                #203d80,
+                #14295a);
+
+        color: white;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-around;
+    }
+
+
+    .seat-label {
+
+        font-size: 13px;
+
+        opacity: .75;
+    }
+
+
+    .seat-number {
+
+        font-size: 34px;
+
+        font-weight: 900;
+
+        color: #f1c75b;
+    }
+
+
+    .qr {
+
+        width: 75px;
+        height: 75px;
+
+        border-radius: 15px;
+
+        background: white;
+
+        border: 5px solid #203d80;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        font-size: 10px;
+
+        color: #203d80;
+
+        font-weight: bold;
+    }
+
+
+    /* =========================
+           DECORATION
+        ========================= */
+
+    .decoration {
+
+        position: absolute;
+
+        left: -80px;
+        bottom: -110px;
+
+        width: 250px;
+        height: 250px;
+
+        border-radius: 50%;
+
+        border: 45px solid rgba(32, 61, 128, .05);
+    }
+
+
+    .gold-decoration {
+
+        position: absolute;
+
+        right: -30px;
+        bottom: 0;
+
+        width: 100px;
+        height: 250px;
+
+        background:
+            linear-gradient(135deg,
+                transparent 45%,
+                #c99628 45%,
+                #c99628 52%,
+                transparent 52%);
+
+        opacity: .12;
+    }
+
+
+    /* =========================
+           PRINT
+        ========================= */
+
+    @media print {
+
+        body {
+            background: white;
+        }
+
+        .exam-card {
+
+            box-shadow: none;
+
+            border: none;
+
+            width: 900px;
+            height: 560px;
+        }
+    }
+
+
+    /* =========================
+           RESPONSIVE
+        ========================= */
+
+    @media (max-width: 950px) {
+
+        .exam-card {
+
+            transform: scale(.9);
+        }
+    }
+
+
+    @media (max-width: 750px) {
+
+        body {
+            padding: 15px;
+        }
+
+        .exam-card {
+
+            width: 100%;
+
+            height: auto;
+
+            min-height: 700px;
+        }
+
+        .header {
+            height: auto;
+        }
+
+        .header-content {
+
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+        .content {
+
+            flex-direction: column;
+        }
+
+        .photo-section {
+
+            width: 100%;
+
+            padding: 25px;
+        }
+
+        .photo-frame {
+
+            width: 130px;
+            height: 155px;
+        }
+
+        .information {
+
+            padding: 25px;
+        }
+
+        .fields {
+
+            grid-template-columns: 1fr;
+        }
+
+        .field.full {
+
+            grid-column: span 1;
+        }
+    }
+</style>
+
+
+
+<div class="exam-card">
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-content">
+
+            <div class="school">
+
+                <div class="school-logo">
+                    ۲
+                </div>
+
+                <div>
+
+                    <div class="school-name">
+                        ##schoolName##
+                    </div>
+
+                    <div class="school-subtitle">
+                        ##level##
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="exam-title">
+
+                <h1>
+                    کارت ورود به جلسه
+                </h1>
+
+                <span>
+                    آزمون نوبت اول
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="gold-line"></div>
+
+    </header>
+
+
+
+    <!-- CONTENT -->
+
+    <main class="content">
+
+
+        <!-- PHOTO -->
+
+        <section class="photo-section">
+
+            <div class="photo-frame">
+
+                <div class="photo">
+                    تصویر دانش&zwnj;آموز
+                </div>
+
+            </div>
+
+            <div class="student-status">
+                دانش&zwnj;آموز
+            </div>
+
+        </section>
+
+
+
+        <!-- INFORMATION -->
+
+        <section class="information">
+
+
+            <div class="section-title">
+                اطلاعات دانش&zwnj;آموز
+            </div>
+
+
+            <div class="fields">
+
+
+                <div class="field full">
+
+                    <span class="field-label">
+                        نام و نام خانوادگی
+                    </span>
+
+                    <span class="field-value">
+                        ##firstName##
+                        ##lastName## 
+                    </span>
+
+                </div>
+
+
+                <div class="field">
+
+                    <span class="field-label">
+                        کد ملی
+                    </span>
+
+                    <span class="field-value">
+                        ##nationalCode##
+                    </span>
+
+                </div>
+
+
+                <div class="field">
+
+                    <span class="field-label">
+                        نام پدر
+                    </span>
+
+                    <span class="field-value">
+                        ##fatherName##
+                    </span>
+
+                </div>
+
+
+                <div class="field">
+
+                    <span class="field-label">
+                        پایه
+                    </span>
+
+                    <span class="field-value">
+                        یازدهم
+                    </span>
+
+                </div>
+
+
+                <div class="field">
+
+                    <span class="field-label">
+                        رشته
+                    </span>
+
+                    <span class="field-value">
+                        شبکه و نرم&zwnj;افزار رایانه
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- BOTTOM -->
+
+            <div class="bottom">
+
+
+                <div class="seat">
+
+                    <div>
+                        <div class="seat-label">
+                            شماره صندلی
+                        </div>
+
+                        <div class="seat-number">
+                            ##seatNumber##
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <div class="seat-label">
+                           سال تحصیلی
+                        </div>
+
+                        <div>
+                            ##startYear## - ##endYear##
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="qr">
+                    ##seatNumber##
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- DECORATIONS -->
+
+        <div class="decoration"></div>
+
+        <div class="gold-decoration"></div>
+
+
+    </main>
+
+</div>

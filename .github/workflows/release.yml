@@ -1,0 +1,29 @@
+name: Build and publish MeduX release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Package Chrome extension
+        shell: bash
+        run: |
+          mkdir -p dist/MeduX
+          cp manifest.json xlsx.full.min.js dist/MeduX/
+          cp -R src styles dist/MeduX/
+          cd dist/MeduX
+          zip -r ../MeduX-v${GITHUB_REF_NAME#v}.zip .
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/MeduX-*.zip

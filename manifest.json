@@ -1,0 +1,71 @@
+{
+    "manifest_version": 3,
+    "name": "MeduX",
+    "version": "0.2.1",
+    "description": "ابزارهای کمکی سیدا؛ استخراج اطلاعات دانش‌آموزان، خروجی Excel و CSV و ساخت فرم‌های چاپی.",
+
+    "content_scripts": [
+        {
+            "matches": [
+                "https://sida.medu.ir/*"
+            ],
+            "js": [
+                "src/main.js",
+                "src/utils/dom.js",
+                "src/utils/helpers.js",
+                "src/features/page-size.js",
+                "src/features/export-dialog.js"
+            ],
+            "css": [
+                "styles/main.css",
+                "styles/export-dialog.css"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "https://sida.medu.ir/*"
+            ],
+            "js": [
+                "src/classes/commend.js",
+                "src/classes/sidagrid.js",
+                "src/features/custom-button.js",
+                "src/features/school-classes.js",
+                "src/features/student-extractor.js"
+            ],
+            "run_at": "document_idle",
+            "world": "MAIN"
+        },
+        {
+            "matches": [
+                "https://sida.medu.ir/*"
+            ],
+            "js": [
+                "xlsx.full.min.js",
+                "src/features/xlsx-exporter.js"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "styles/print.css",
+                "styles/templates/student-card.html",
+                "styles/templates/monthly-schedule.html",
+                "styles/templates/weekly-schedule.html",
+                "styles/fonts/B-Yekan.ttf",
+                "styles/fonts/aparat.ttf"
+            ],
+            "matches": [
+                "https://sida.medu.ir/*"
+            ]
+        }
+    ],
+
+    "action": {
+        "default_title": "MeduX",
+        "default_popup": "src/popup/popup.html"
+    }
+}

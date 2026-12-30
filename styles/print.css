@@ -1,0 +1,1349 @@
+@page {
+    size: A4 portrait;
+    margin: 4mm;
+}
+
+@media print {
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+@font-face {
+    font-family: "Yekan";
+    src: url("fonts/B-Yekan.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "aparat";
+    src: url("fonts/aparat.ttf") format("truetype");
+}
+
+.p-html {
+    direction: rtl;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    font-family: "Yekan", sans-serif !important;
+}
+
+.text-center{
+    text-align: center
+}
+
+.yekan{
+    font-family: "Yekan", sans-serif !important;
+}
+.p-body {
+    margin: 0;
+    padding: 0;
+    font-family: "Yekan", sans-serif !important;
+    display: flex;
+    justify-content: center;
+    flex-direction: column
+}
+
+.p-table-m {
+    direction: rtl;
+    font-size: 14px;
+    border-collapse: collapse;
+    width: 100%;
+}
+
+h3.txt {
+    margin-bottom: 0;
+    margin-top: 10px;
+    font-family: "aparat" !important;
+}
+
+span.txt {
+    color: #212529bf;
+    font-family: "aparat" !important;
+}
+
+.h-80 {
+    height: 80px;
+}
+
+.first_row {
+    border: 1px solid black;
+    background-color: #00000030;
+    text-align: center;
+    font-weight: bolder;
+}
+
+.first_row>td {
+    border: 1px solid black;
+    ;
+}
+
+.p-check-input {
+    width: 10px;
+    height: 0;
+}
+
+
+.b-l {
+    border-left-color: black !important;
+    border-left-width: medium !important;
+}
+
+.p-rows {
+    text-align: center;
+    border: 1px solid #0000006e;
+}
+
+
+.p-alternating-rows {
+    background-color: #00000020;
+}
+
+
+
+.col-input {
+    width: 2%;
+}
+
+.col-1 {
+    width: 8.333333333333333%;
+}
+
+.col-2 {
+    width: 16.66666666666667%;
+}
+
+.col-3 {
+    width: 25%;
+}
+
+.col-4 {
+    width: 33.33333333333333%;
+}
+
+.col-5 {
+    width: 41.66666666666667%;
+}
+
+.col-6 {
+    width: 50%;
+}
+
+.col-7 {
+    width: 58.33333333333333%;
+}
+
+.col-8 {
+    width: 66.66666666666667%;
+}
+
+.col-9 {
+    width: 75%;
+}
+
+.col-10 {
+    width: 83.33333333333333%;
+}
+
+.col-11 {
+    width: 91.66666666666667%;
+}
+
+.col-12 {
+    width: 100%;
+}
+
+.student-card {
+    width: 100%;
+    height: 70mm;
+    box-sizing: border-box;
+
+    direction: rtl;
+
+    border: 1px solid #222;
+    border-radius: 4mm;
+
+    overflow: hidden;
+
+    background: #fff;
+
+    font-family: "Yekan", Tahoma, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+
+    position: relative;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.card-top {
+    height: 17mm;
+    min-height: 17mm;
+
+    display: flex;
+    align-items: center;
+
+    padding: 2mm 3mm;
+
+    box-sizing: border-box;
+
+    background: #222;
+    color: #fff;
+}
+
+
+/* نماد مدرسه */
+
+.school-symbol {
+    width: 10mm;
+    height: 10mm;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   عنوان
+   ========================= */
+
+.card-title {
+    flex: 1;
+
+    min-width: 0;
+
+    padding-right: 3mm;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+
+/* مقطع + نام مدرسه */
+
+.school-title {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 1mm;
+
+    line-height: 1.3;
+
+    font-size: 9px;
+}
+
+
+/* نام مدرسه */
+
+.school-title strong {
+    display: block;
+
+    font-size: 9px;
+    font-weight: bold;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    max-width: 100%;
+}
+
+
+/* عنوان کارت */
+
+.school-title {
+    color: #fff;
+}
+
+
+/*
+   چون داخل school-title متن
+   «کارت شناسایی دانش‌آموز» هم داریم،
+   بهتر است آن را با line-height مناسب نگه داریم.
+*/
+
+.card-title > .school-title {
+    font-size: 11px;
+}
+
+
+/* سال تحصیلی */
+
+.school-subtitle {
+    margin-top: 1mm;
+
+    font-size: 7px;
+
+    opacity: .8;
+
+    direction: rtl;
+
+    white-space: nowrap;
+}
+
+
+/* =========================
+   شماره
+   ========================= */
+
+.card-number {
+    width: 15mm;
+    height: 11mm;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 2mm;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.card-number span {
+    font-size: 7px;
+
+    opacity: .8;
+}
+
+.card-number strong {
+    font-size: 14px;
+
+    line-height: 1;
+
+    margin-top: 1mm;
+}
+
+
+/* =========================
+   BODY
+   ========================= */
+
+.card-body {
+    flex: 1;
+
+    padding: 3mm 4mm;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 3mm;
+}
+
+
+/* =========================
+   نام دانش‌آموز
+   ========================= */
+
+.student-name {
+    padding-bottom: 2.5mm;
+
+    border-bottom: 1px solid #ccc;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 1mm;
+}
+
+.student-name .label {
+    font-size: 7px;
+
+    color: #666;
+}
+
+.student-name strong {
+    font-size: 12px;
+
+    color: #111;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   اطلاعات دانش‌آموز
+   ========================= */
+
+.student-details {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 4mm;
+}
+
+.info-item {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1mm;
+}
+
+.info-label {
+    font-size: 7px;
+
+    color: #777;
+}
+
+.info-item strong {
+    font-size: 9px;
+
+    color: #222;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.card-bottom {
+    min-height: 7mm;
+
+    padding: 1.5mm 3mm;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid #ddd;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 6.5px;
+
+    color: #777;
+
+    text-align: center;
+}
+
+.student-cards {
+    width: 100%;
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(5, 65mm);
+
+    gap: 2mm;
+}
+
+
+/* =========================
+   PRINT
+   ========================= */
+
+@media print {
+
+    .student-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+
+.table-watermark {
+    position: relative;
+    display: inline-block;
+}
+
+.table-watermark .watermark {
+    position: absolute;
+
+    top: 50%;
+    left: 36%;
+
+    transform: translate(-50%, -50%) rotate(-15deg);
+
+    /* text-shadow:  0 #000000, -2px 0 #000000, 0 2px #000000, 0 -2px #000000, 1px 1px #000000, -1px -1px #000000, 1px -1px #000000, -1px 1px #000000; */
+
+    /* color: white; */
+    font-family: Arial, sans-serif;
+    font-size: 5cm;
+    font-weight: bold;
+
+    color: #0000000D;
+    -webkit-text-stroke: 4px #0000000D;
+
+    z-index: 0;
+    pointer-events: none;
+
+    white-space: nowrap;
+}
+
+.table-watermark table {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================================
+   ENTRY CARD
+   مخصوص کارت ورود به جلسه
+   Namespace: entry-
+   ========================================================= */
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.student-card {
+    width: 100%;
+    height: 70mm;
+
+    box-sizing: border-box;
+
+    direction: rtl;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #cfd5df;
+    border-radius: 4mm;
+
+    font-family: "Yekan", Tahoma, sans-serif !important;
+
+    display: flex;
+    flex-direction: column;
+
+    break-inside: avoid;
+    page-break-inside: avoid;
+
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    transform: scale(0.8);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.entry-header {
+
+    position: relative;
+
+    width: 100%;
+    height: 12mm;
+    min-height: 12mm;
+
+    padding: 2.5mm 3mm;
+
+    display: flex;
+    align-items: center;
+
+    color: #ffffff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #101f49 0%,
+            #203d80 100%
+        );
+
+    overflow: hidden;
+}
+
+
+/* دایره تزئینی اول */
+
+.entry-header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 35mm;
+    height: 35mm;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    left: 12mm;
+    top: -22mm;
+
+    pointer-events: none;
+}
+
+
+/* دایره تزئینی دوم */
+
+.entry-header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 28mm;
+    height: 28mm;
+
+    border-radius: 50%;
+
+    border: 5mm solid rgba(241, 199, 91, 0.08);
+
+    right: -10mm;
+    bottom: -16mm;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   HEADER CONTENT
+   ========================================================= */
+
+.entry-header-content {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 2mm;
+}
+
+
+/* =========================================================
+   SCHOOL LOGO
+   ========================================================= */
+
+.entry-school-logo {
+
+    width: 10mm;
+    height: 10mm;
+
+    flex-shrink: 0;
+
+    border-radius: 2.5mm;
+
+    background: #ffffff;
+
+    color: #203d80;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 1mm 2mm rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   SCHOOL
+   ========================================================= */
+
+.entry-school {
+
+    flex: 1;
+
+    min-width: 0;
+    width: 40%;
+
+    text-align: right;
+
+    line-height: 1.2;
+
+    /* */
+    display: flex;
+    justify-content: space-evenly;
+    flex-direction: column;
+}
+
+
+.entry-school-name {
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    color: #ffffff;
+    text-align: center;
+}
+
+
+.entry-school-level {
+
+    margin-top: 1mm;
+
+    font-size: 12px;
+
+    opacity: 0.78;
+    
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    color: #ffffff;
+/* */
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
+
+.entry-title {
+
+    flex-shrink: 0;
+    width: 40%;
+
+    text-align: center;
+
+    padding: 0 2mm;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+.entry-title-main {
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    color: #ffffff;
+}
+
+
+.entry-title-sub {
+
+    margin-top: 1mm;
+
+    font-size: 11px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SEAT NUMBER
+   ========================================================= */
+
+.entry-seat {
+
+    width: max-content;
+    height: 10mm;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 2mm;
+
+    display: flex;
+
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-evenly;
+
+    line-height: 1;
+}
+
+
+.entry-seat-label {
+
+    font-size: 15px;
+
+    opacity: 0.7;
+
+    margin-bottom: 1mm;
+}
+
+
+.entry-seat-number {
+
+    font-size: 40px;
+    padding-left: 15px;
+    padding-right: 10px;
+
+    font-weight: bold;
+
+    color: #f1c75b;
+}
+
+
+/* =========================================================
+   GOLD LINE
+   ========================================================= */
+
+.entry-gold-line {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 0;
+
+    height: 1mm;
+
+    background:
+        linear-gradient(
+            90deg,
+            #c99628,
+            #f3cf70,
+            #c99628
+        );
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+.entry-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+
+    position: relative;
+
+    background: #ffffff;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   PHOTO SECTION
+   ========================================================= */
+
+.entry-photo-section {
+
+    width: 25mm;
+
+    flex-shrink: 0;
+
+    /* padding: 2.5mm; */
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            160deg,
+            #f3f6fb,
+            #e4eaf4
+        );
+}
+
+
+/* بخش مورب */
+
+.entry-photo-section::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: -4mm;
+
+    width: 8mm;
+    height: 100%;
+
+    background: #e4eaf4;
+
+    clip-path:
+        polygon(
+            50% 0,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+}
+
+
+/* =========================================================
+   PHOTO FRAME
+   ========================================================= */
+
+.entry-photo-frame {
+
+    width: 17mm;
+    height: 21mm;
+
+    padding: 1mm;
+
+    flex-shrink: 0;
+
+    background: #ffffff;
+
+    border-radius: 2mm;
+
+    box-shadow:
+        0 1.5mm 4mm rgba(20, 40, 80, 0.15);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   STUDENT PHOTO
+   ========================================================= */
+
+.entry-photo {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: 1.3mm;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dfe5ed,
+            #f7f8fa
+        );
+
+    color: #8792a5;
+
+    font-size: 5px;
+}
+
+
+.entry-photo img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 1.3mm;
+}
+
+
+/* =========================================================
+   STUDENT STATUS
+   ========================================================= */
+
+.entry-status {
+
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: 1.5mm;
+
+    padding: 0.8mm 3mm;
+
+    border-radius: 5mm;
+
+    background: #203d80;
+
+    color: #ffffff;
+
+    font-size: 5px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   INFORMATION
+   ========================================================= */
+
+.entry-information {
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 2.5mm 3.5mm 2mm 3mm;
+
+    display: flex;
+
+    flex-direction: column;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.entry-section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1.5mm;
+
+    margin-bottom: 1.5mm;
+
+    color: #203d80;
+
+    font-size: 6.5px;
+
+    font-weight: bold;
+}
+
+
+.entry-section-title::before {
+
+    content: "";
+
+    width: 1mm;
+    height: 4mm;
+
+    border-radius: 2mm;
+
+    background: #c99628;
+}
+
+
+/* =========================================================
+   FIELDS
+   ========================================================= */
+
+.entry-fields {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 1.5mm;
+}
+
+
+.entry-field {
+
+    min-width: 0;
+
+    min-height: 3mm;
+
+    padding: 1mm;
+
+    border-radius: 2mm;
+
+    background: #f5f7fa;
+
+    border: 1px solid #e4e8ef;
+
+    display: flex;
+
+    flex-direction: row;
+
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+
+.entry-field-full {
+
+    grid-column: span 2;
+}
+
+
+.entry-field-label {
+
+    color: #8791a3;
+
+    font-size: 10px;
+
+    line-height: 1;
+
+    margin-bottom: 0mm;
+}
+
+
+.entry-field-value {
+
+    color: #182b59;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================================================
+   BOTTOM
+   ========================================================= */
+
+.entry-bottom {
+
+    margin-top: auto;
+
+    padding-top: 1.5mm;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 2mm;
+}
+
+
+/* =========================================================
+   EXAM INFO
+   ========================================================= */
+
+.entry-exam-info {
+
+    flex: 1;
+
+    height: 10mm;
+
+    padding: 1.5mm 2.5mm;
+
+    border-radius: 2.5mm;
+
+    background:
+        linear-gradient(
+            135deg,
+            #203d80,
+            #14295a
+        );
+
+    color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-around;
+
+    min-width: 0;
+}
+
+
+.entry-exam-item {
+
+    text-align: center;
+
+    min-width: 0;
+}
+
+
+.entry-exam-label {
+
+    display: block;
+
+    font-size: 4.5px;
+
+    opacity: 0.7;
+
+    margin-bottom: 1mm;
+}
+
+
+.entry-exam-value {
+
+    display: block;
+
+    font-size: 6.5px;
+
+    font-weight: bold;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+.entry-exam-seat {
+
+    color: #f1c75b;
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   QR
+   ========================================================= */
+
+.entry-qr {
+
+    width: 10mm;
+    height: 10mm;
+
+    flex-shrink: 0;
+
+    border: 1px solid #203d80;
+
+    border-radius: 2mm;
+
+    background: #ffffff;
+
+    color: #203d80;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 5px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================================
+   DECORATIONS
+   ========================================================= */
+
+.entry-decoration-circle {
+
+    position: absolute;
+
+    width: 35mm;
+    height: 35mm;
+
+    left: -17mm;
+    bottom: -20mm;
+
+    border-radius: 50%;
+
+    border: 7mm solid rgba(32, 61, 128, 0.035);
+
+    pointer-events: none;
+}
+
+
+.entry-decoration-gold {
+
+    position: absolute;
+
+    width: 25mm;
+    height: 45mm;
+
+    right: -10mm;
+    bottom: -15mm;
+
+    background:
+        linear-gradient(
+            135deg,
+            transparent 45%,
+            #c99628 45%,
+            #c99628 52%,
+            transparent 52%
+        );
+
+    opacity: 0.08;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+    .student-card {
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

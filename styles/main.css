@@ -1,0 +1,31 @@
+@font-face {
+    font-family: "Yekan";
+    src: url("fonts/B-Yekan.ttf");
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.table-bordered{
+    border-width: 1px;
+}
+
+.border-dark{
+    border-color: black;
+}
+
+.align-middle {
+    vertical-align: middle !important;
+}
+
+.table-active{
+    background-color: #00000038;
+}
+
+.table-style{
+    font-family: "Yekan";
+    text-align: center;
+    direction: rtl;
+}
+
